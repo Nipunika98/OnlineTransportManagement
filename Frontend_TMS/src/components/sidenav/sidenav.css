@@ -1,0 +1,282 @@
+.sidenav-main-container {
+    width: 300px;
+    border-radius: 12px;
+    background-color: #0B1215;
+    padding: 2rem 0;
+    margin: 3rem 0;
+    height: calc(-4rem + 100vh);
+    position: fixed;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.sidenav-main-container.collapsed {
+    width: 80px;
+}
+
+.sidenav-toggle {
+    position: absolute;
+    top: 20px;
+    right: -12px;
+    background-color: #0B1215;
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.3s ease;
+}
+
+.sidenav-toggle:hover {
+    background-color: white;
+}
+
+.sidenav-toggle:hover .toggle-icon {
+    color: #0B1215;
+}
+
+.toggle-icon {
+    color: white;
+    width: 16px;
+    height: 16px;
+    transition: all 0.3s ease;
+}
+
+.sidenav-profile-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: -75px;
+    padding: 0 1rem;
+    transition: all 0.3s ease;
+}
+
+.sidenav-main-container.collapsed .sidenav-profile-container {
+    margin-top: -50px;
+}
+
+.sidenav-profile-img {
+    border-radius: 50%;
+    height: 86px;
+    width: 86px;
+    transition: all 0.3s ease;
+}
+
+.sidenav-main-container.collapsed .sidenav-profile-img {
+    height: 50px;
+    width: 50px;
+}
+
+.sidenav-profile-name {
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 19.36px;
+    color: white;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+.sidenav-main-container.collapsed .sidenav-profile-name,
+.sidenav-main-container.collapsed .sidenav-profile-email {
+    opacity: 0;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.sidenav-profile-email {
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14.52px;
+    color: white;
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+.sidenav-list-main-container {
+    margin-top: 2rem;
+}
+
+.sidenav-list {
+    height: 59px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+    margin: 0 1rem;
+    transition: all 0.3s ease;
+    justify-content: flex-start;
+}
+
+.sidenav-main-container.collapsed .sidenav-list {
+    justify-content: center;
+    padding: 0;
+    margin: 0 0.5rem;
+}
+
+.sidenav-list:hover {
+    background-color: white;
+    cursor: pointer;
+}
+
+.sidenav-icon {
+    width: 24px;
+    height: 24px;
+    color: white;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.sidenav-list-text {
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19.36px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+.sidenav-main-container.collapsed .sidenav-list-text {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.sidenav-list:hover .sidenav-icon {
+    color: #3D3D3D;
+}
+
+.sidenav-list:hover .sidenav-list-text {
+    color: #3D3D3D;
+}
+
+.default-hover {
+    background-color: white;
+    cursor: pointer;
+    color: #3D3D3D;
+}
+
+.default-hover .sidenav-icon {
+    color: #3D3D3D;
+}
+
+.default-hover .sidenav-list-text {
+    color: #3D3D3D;
+}
+
+.sidenav-list:hover {
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+/* Tooltip for collapsed state */
+.sidenav-list {
+    position: relative;
+}
+
+.sidenav-list::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #0B1215;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1002;
+    pointer-events: none;
+}
+
+.sidenav-main-container.collapsed .sidenav-list:hover::after {
+    opacity: 1;
+    visibility: visible;
+    left: calc(100% + 10px);
+}
+
+/* Update sidenav.css */
+.sidenav-main-container {
+    width: 100%; /* Take full width of parent */
+    border-radius: 12px;
+    background-color: #0B1215;
+    padding: 2rem 0;
+    margin: 3rem 0;
+    height: calc(-4rem + 100vh);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.sidenav-main-container.collapsed {
+    width: 100%; /* Still take full width but content is collapsed */
+}
+
+/* Adjust toggle button position for percentage layout */
+.sidenav-toggle {
+    position: absolute;
+    top: 20px;
+    right: -15px; /* Adjust for percentage layout */
+    background-color: #0B1215;
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.3s ease;
+}
+
+/* Ensure text doesn't overflow in percentage layout */
+.sidenav-list-text {
+    font-family: Inter;
+    font-size: 14px; /* Slightly smaller for percentage layout */
+    font-weight: 500;
+    line-height: 19.36px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.3s ease;
+    opacity: 1;
+    max-width: 100%;
+}
+
+/* Add smooth transitions to all elements that will change */
+.table-main-container,
+.task-status-card-container,
+.table-main-header,
+.navbar-main-container {
+    transition: all 0.3s ease;
+}
+
+/* Ensure tables expand properly */
+.app-main-right-container.expanded table {
+    width: 100%;
+}
+
+.app-main-right-container.expanded .table-container {
+    overflow-x: auto;
+    max-width: none;
+}
+
+

@@ -1,0 +1,4 @@
+root: C:\yasiru\ems\task-management-using-mern-stack\backend 
+path: C:\Program Files\nodejs 
+arch: 64 
+proxy: none
